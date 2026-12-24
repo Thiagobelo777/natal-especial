@@ -4,7 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Um Natal Especial ❤️</title>
+
+<title>Uma carta de Natal ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -15,144 +20,269 @@
 
 body {
     min-height: 100vh;
-    padding: 35px 15px;
-    font-family: Georgia, 'Times New Roman', serif;
-    background: linear-gradient(135deg, #efe2d1, #d9c2a8, #f5eadc);
-    color: #49332e;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background:
+        radial-gradient(ellipse at top, #803c4d 0%, transparent 55%),
+        #35131f;
+    padding: 55px 18px;
+    color: #49352f;
+    font-family: 'Montserrat', sans-serif;
 }
 
-.container {
-    width: 100%;
-    max-width: 650px;
-    background: #fffaf2;
-    padding: 38px 28px;
-    border-radius: 20px;
+/* ABERTURA */
+
+.abertura {
     text-align: center;
-    box-shadow: 0 12px 35px rgba(74, 37, 40, 0.16);
-    border: 1px solid #d4b778;
+    margin-bottom: 38px;
+    color: #ead5ac;
 }
 
-.detalhe {
-    color: #bd9957;
-    font-size: 25px;
+.abertura .pequeno {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: #d5b779;
+}
+
+.abertura h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 8vw, 68px);
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.abertura p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #e4d1c4;
+}
+
+/* CARTA */
+
+.carta {
+    max-width: 760px;
+    margin: auto;
+    padding: 48px 55px;
+    background:
+        linear-gradient(rgba(255,250,240,.96), rgba(247,237,221,.97));
+    border: 1px solid #c6a15b;
+    outline: 1px solid rgba(198,161,91,.4);
+    outline-offset: 8px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    position: relative;
+}
+
+.topo-carta {
+    text-align: center;
+    color: #a88750;
+    font-size: 17px;
     letter-spacing: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 30px;
 }
 
-h1 {
-    color: #641e32;
-    font-size: 37px;
-    margin-bottom: 12px;
-}
-
-.subtitulo {
-    color: #94766b;
-    font-size: 16px;
+.data {
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    color: #977b65;
+    font-size: 17px;
+    font-style: italic;
     margin-bottom: 28px;
 }
 
-.linha {
-    width: 75px;
-    height: 2px;
-    background: #c6a15b;
-    margin: 22px auto;
+.saudaçao {
+    font-family: 'Great Vibes', cursive;
+    font-size: 37px;
+    color: #722d40;
+    margin-bottom: 22px;
 }
 
 .mensagem {
-    background: #f4ebdf;
-    padding: 24px;
-    border-radius: 14px;
-    line-height: 1.9;
-    font-size: 17px;
-    color: #57423a;
-    border: 1px solid #e2d1b9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.65;
+    color: #59453d;
+    text-align: left;
+}
+
+.divisor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0;
+    color: #b28b4c;
+}
+
+.divisor::before,
+.divisor::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #d7bd91;
+}
+
+/* FOTOS */
+
+.titulo-fotos {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #722d40;
+    margin-bottom: 22px;
 }
 
 .fotos {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin: 28px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
 }
 
-.fotos img {
+.foto {
+    background: #fffdf8;
+    padding: 9px 9px 25px;
+    border: 1px solid #d8c29e;
+    box-shadow: 0 8px 18px rgba(80,48,35,.12);
+}
+
+.foto img {
     width: 100%;
-    max-height: 400px;
-    object-fit: contain;
-    border-radius: 13px;
-    border: 3px solid #c6a15b;
-    background: #efe2d1;
+    height: 270px;
+    display: block;
+    object-fit: cover;
 }
 
-h2 {
-    color: #641e32;
-    font-size: 23px;
-    margin: 22px 0 12px;
+.legenda {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #8a6b59;
+    margin-top: 10px;
+    font-size: 16px;
 }
 
-p {
-    line-height: 1.8;
+/* MENSAGEM FINAL */
+
+.feliz-natal {
+    text-align: center;
+    margin-top: 38px;
+}
+
+.feliz-natal h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    font-weight: 400;
+    color: #722d40;
+    margin-bottom: 12px;
+}
+
+.feliz-natal p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #59453d;
+}
+
+/* BOTÃO */
+
+.botao-area {
+    text-align: center;
+    margin-top: 35px;
 }
 
 button {
-    margin-top: 25px;
-    background: #641e32;
-    color: #fffaf2;
+    background: #64263a;
+    color: #f9eedb;
     border: 1px solid #c6a15b;
-    padding: 15px 25px;
-    border-radius: 30px;
-    font-size: 15px;
+    padding: 15px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: 0.3s;
-    font-family: inherit;
+    transition: .3s;
 }
 
 button:hover {
-    background: #84344a;
-    transform: translateY(-2px);
+    background: #843c50;
+    box-shadow: 0 5px 18px rgba(100,38,58,.2);
 }
 
 #surpresa {
     display: none;
     margin-top: 25px;
-    padding: 23px;
-    background: #f4ebdf;
+    padding: 25px;
+    background: #f0e4d1;
     border: 1px solid #c6a15b;
-    border-radius: 14px;
-    line-height: 1.9;
-    color: #57423a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #59453d;
+    text-align: center;
 }
 
-footer {
-    margin-top: 30px;
-    color: #94766b;
-    font-size: 13px;
+/* RODAPÉ */
+
+.rodape {
+    text-align: center;
+    margin-top: 35px;
+    color: #a88750;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
 }
 
-.rodape-detalhe {
-    color: #bd9957;
-    margin-top: 15px;
-    font-size: 20px;
+.assinatura {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #722d40;
+    margin-top: 10px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    body {
+        padding: 35px 18px;
+    }
+
+    .carta {
+        padding: 32px 22px;
+    }
+
+    .fotos {
+        grid-template-columns: 1fr;
+    }
+
+    .foto img {
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+    }
+
+    .mensagem {
+        font-size: 20px;
+    }
+
+    .saudaçao {
+        font-size: 33px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="abertura">
+    <div class="pequeno">Uma lembrança de Natal</div>
+    <h1>Para alguém especial</h1>
+    <p>COM CARINHO, NESTE NATAL ❤️</p>
+</header>
 
-    <div class="detalhe">✦ ❄ ✦</div>
+<main class="carta">
 
-    <h1>Feliz Natal! ❤️</h1>
+    <div class="topo-carta">✦ ❧ ✦</div>
 
-    <div class="subtitulo">
-        Um pequeno carinho em uma data especial...
-    </div>
+    <div class="data">Uma noite especial de dezembro...</div>
 
-    <div class="linha"></div>
+    <div class="saudaçao">Feliz Natal! ❤️</div>
 
     <div class="mensagem">
         Que a magia do Natal ilumine seu caminho,
@@ -165,23 +295,39 @@ footer {
         para você e toda a sua família.
     </div>
 
+    <div class="divisor">✧</div>
+
+    <h2 class="titulo-fotos">Pequenos momentos...</h2>
+
     <div class="fotos">
-        <img src="foto1.webp" alt="Nossa primeira foto">
-        <img src="foto2.webp" alt="Nossa segunda foto">
+
+        <div class="foto">
+            <img src="foto1.webp" alt="Nossa primeira foto">
+            <div class="legenda">Uma lembrança especial</div>
+        </div>
+
+        <div class="foto">
+            <img src="foto2.webp" alt="Nossa segunda foto">
+            <div class="legenda">Um momento para guardar</div>
+        </div>
+
     </div>
 
-    <div class="linha"></div>
+    <div class="divisor">✧</div>
 
-    <h2>Feliz Natal para você e toda a sua família! 🎄</h2>
+    <section class="feliz-natal">
+        <h2>Feliz Natal para você e sua família!</h2>
+        <p>
+            Que seja uma noite cheia de luz,
+            carinho e felicidade.
+        </p>
+    </section>
 
-    <p>
-        Que seja uma noite cheia de luz,
-        carinho e felicidade.
-    </p>
-
-    <button onclick="mostrarSurpresa()">
-        Uma pequena surpresa ❤️
-    </button>
+    <div class="botao-area">
+        <button onclick="mostrarSurpresa()">
+            Uma pequena surpresa ♥
+        </button>
+    </div>
 
     <div id="surpresa">
         Que esse Natal seja apenas mais um dos muitos
@@ -202,12 +348,12 @@ footer {
         Com carinho, um Feliz Natal! ❤️
     </div>
 
-    <footer>
+    <div class="rodape">
         Feito com carinho especialmente para você.
-        <div class="rodape-detalhe">✦</div>
-    </footer>
+        <div class="assinatura">Com carinho ❤️</div>
+    </div>
 
-</div>
+</main>
 
 <script>
 function mostrarSurpresa() {
